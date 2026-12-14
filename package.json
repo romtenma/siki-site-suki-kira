@@ -1,0 +1,55 @@
+{
+  "name": "siki-site-suki-kira",
+  "version": "1.0.0",
+  "description": "Siki site plugin for 好き嫌い.com (suki-kira.com)",
+  "private": true,
+  "main": "dist/index.js",
+  "license": "MIT",
+  "siki": {
+    "type": "site",
+    "id": "suki-kira",
+    "apiVersion": 1,
+    "title": "好き嫌い.com",
+    "description": "好き嫌い.comのランキングとコメントを閲覧し、コメントの書き込み、評価、通報をする",
+    "domains": [
+      "suki-kira.com"
+    ],
+    "post": {
+      "reply": true,
+      "votes": [
+        "up",
+        "down"
+      ],
+      "actions": [
+        {
+          "id": "report",
+          "label": "通報",
+          "confirm": "通報しますか?"
+        }
+      ]
+    },
+    "thread": {
+      "partial": true,
+      "window": {
+        "size": 2000,
+        "step": 1000
+      }
+    },
+    "homepage": "https://suki-kira.com/",
+    "repository": "https://github.com/romtenma/siki-site-suki-kira"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "validate": "npm run build && siki-site validate",
+    "pack": "npm run build && siki-site pack"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "siki-site-plugin-sdk": "file:./tools/siki-site-plugin-sdk",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
