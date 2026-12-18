@@ -3,8 +3,8 @@ import path from 'node:path'
 import test from 'node:test'
 import {
   createTestContext, readManifest, runAction, runReply, runResolveUrl, runThread, runThreadList, runVote,
-} from 'siki-site-plugin-sdk/testing'
-import { checkBrowserError, sitePluginErrorCode } from 'siki-site-plugin-sdk'
+} from '@romtenma/siki-site-plugin-sdk/testing'
+import { checkBrowserError, sitePluginErrorCode } from '@romtenma/siki-site-plugin-sdk'
 import plugin, { toThreadKey } from '../src/index'
 
 const ROOT = path.resolve(__dirname, '..')

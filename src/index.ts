@@ -14,7 +14,7 @@
 import type {
   ActionResult, BoardInfo, BoardRef, FetchResult, Post, PostContext, PostDraft, PostResult, SiteContext, SitePlugin,
   SiteRef, ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow, VoteKind, VoteResult,
-} from 'siki-site-plugin-sdk'
+} from '@romtenma/siki-site-plugin-sdk'
 
 export const HOST = 'suki-kira.com'
 const ORIGIN = `https://${HOST}`
